@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
-export LC_ALL=en_US.UTF-8
 shopt -s extglob
 
 current_dir="${BASH_SOURCE[0]%/*}"
