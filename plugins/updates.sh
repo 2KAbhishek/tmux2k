@@ -65,13 +65,13 @@ get_debian_updates() {
 
     if command -v apt >/dev/null 2>&1; then
         count="$(
-            apt list --upgradable 2>/dev/null |
+            LC_ALL=C apt list --upgradable 2>/dev/null |
                 grep -v '^Listing\.' |
                 wc -l || echo 0
         )"
     elif command -v apt-get >/dev/null 2>&1; then
         local line
-        line="$(apt-get -s dist-upgrade 2>/dev/null | grep -E '^[0-9]+ upgraded' || true)"
+        line="$(LC_ALL=C apt-get -s dist-upgrade 2>/dev/null | grep -E '^[0-9]+ upgraded' || true)"
         if [ -n "$line" ]; then
             count="$(printf '%s\n' "$line" | awk '{print $1}' || echo 0)"
         fi

@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-export LC_ALL=en_US.UTF-8
-
 current_dir="$(cd "${BASH_SOURCE[0]%/*}" 2>/dev/null && pwd)"
 [ -z "$current_dir" ] && current_dir="$PWD"
 source "$current_dir/lib/utils.sh"
